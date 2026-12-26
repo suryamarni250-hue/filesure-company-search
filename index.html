@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <meta name="description" content="Search Indian company and LLP records by name, former name or registration number." />
+  <title>Company Search · FileSure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="FileSure home">
+      <span class="brand-mark">F</span><span>filesure<span class="brand-dot">.</span></span>
+    </a>
+    <div class="topbar-note"><span class="secure-dot"></span> Company intelligence, made clear</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> INDIAN CORPORATE RECORDS</div>
+      <h1>Find the company<br><em>behind the name.</em></h1>
+      <p class="hero-copy">Search company and LLP records by registered name, former name or CIN. Even if you don't get the spelling exactly right.</p>
+
+      <div class="search-panel">
+        <label class="sr-only" for="searchInput">Search company name or CIN</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" autocomplete="off" maxlength="180"
+          placeholder="Try a company name, old name or CIN..." />
+        <button id="clearButton" class="clear-button" type="button" aria-label="Clear search" hidden>×</button>
+        <kbd>↵</kbd>
+      </div>
+      <div class="search-hints">
+        <span>Search by</span><button class="hint" data-query="private limited">Company name</button>
+        <button class="hint" data-query="CIN">CIN / LLPIN</button>
+        <button class="hint" data-query="formerly known as">Former name</button>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Company search results">
+      <div class="results-toolbar">
+        <div>
+          <div class="section-kicker">DIRECTORY</div>
+          <h2>Company records <span id="recordCount" class="count-pill">Loading…</span></h2>
+        </div>
+        <button id="resetButton" class="reset-button" type="button">Reset filters <span>↺</span></button>
+      </div>
+
+      <div class="content-grid">
+        <aside class="filters">
+          <div class="filter-heading"><span>Refine results</span><span class="filter-sliders">☷</span></div>
+          <div class="filter-group">
+            <label for="stateFilter">STATE / UT</label>
+            <select id="stateFilter"><option value="">All states</option></select>
+          </div>
+          <div class="filter-group">
+            <label for="statusFilter">COMPANY STATUS</label>
+            <select id="statusFilter"><option value="">All statuses</option></select>
+          </div>
+          <div class="filter-foot"><span class="tiny-shield">✓</span> Search across the full dataset</div>
+        </aside>
+
+        <div class="results-area">
+          <div id="statusMessage" class="status-message" role="status" aria-live="polite">
+            <span class="loader"></span> Preparing company records…
+          </div>
+          <div id="resultsMeta" class="results-meta" hidden></div>
+          <div id="results" class="results-list"></div>
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-icon">⌕</div>
+            <h3>No companies found</h3>
+            <p>We couldn't find a close match. Try a shorter name, check the spelling, or remove one of the filters.</p>
+            <button id="emptyReset" type="button" class="primary-button">Clear search and filters</button>
+          </div>
+          <div id="loadError" class="load-error" hidden>
+            <div class="error-symbol">!</div>
+            <h3>Company data couldn't be loaded</h3>
+            <p id="errorText">Check that <code>data/companies.csv</code> is present in the project.</p>
+            <button id="retryButton" type="button" class="primary-button">Try again</button>
+          </div>
+          <div id="pagination" class="pagination" hidden>
+            <button id="prevPage" type="button" aria-label="Previous page">←</button>
+            <span id="pageLabel"></span>
+            <button id="nextPage" type="button" aria-label="Next page">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark small">F</span> filesure<span class="brand-dot">.</span></div>
+    <span>Company information, made easier to find.</span>
+    <span class="footer-right">Demo search experience</span>
+  </footer>
+</body>
+</html>
